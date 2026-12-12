@@ -44,6 +44,10 @@ export class HomePage
         await this.page.locator(this.clock).selectOption(satateclock);
     }
 
+    async verifyLogo(){
+        await expect(this.page.getByAltText('vigercrm')).toBeVisible();
+    }
+
    
 
 }
