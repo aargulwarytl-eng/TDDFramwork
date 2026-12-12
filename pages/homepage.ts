@@ -4,6 +4,7 @@ export class HomePage
 {
 
     linkNewlead = "//a[text()='New Lead']";
+    linkNewContact = "//a[text()='New Contact']";
     arrowhover = "//a[@id='showSubMenu']";
     calculator='//input[@name="answer"]';
    // calculatorequal='//input[@name="equal"]';
