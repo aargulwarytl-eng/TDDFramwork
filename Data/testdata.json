@@ -1,0 +1,11 @@
+{
+    "TC01_valid_login": {  
+        "username": "admin",
+        "password": "admin"
+ 
+    },
+    "TC02_invalid_login": {
+        "username": "admin123",
+        "password": "admin1234"
+    }
+}
