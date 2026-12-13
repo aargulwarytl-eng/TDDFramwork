@@ -44,6 +44,10 @@ export class LeadPage
         await this.page.locator(this.saveButton).click();
         await this.page.locator(this.inputLastname).fill(editlastname);
         await this.page.locator(this.saveButton).click();
+        await this.page.locator(this.inputLastname).fill(editlastname);
+        await this.page.locator(this.saveButton).click();
+
+
 
 
     }
