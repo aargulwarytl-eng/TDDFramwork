@@ -3,7 +3,7 @@ import { expect } from "@playwright/test";
 export class LeadPage
 {
 
-    inputLastname = '//input[@name="lastname"]';
+    inputLastname = '//input[@name="lastname123"]';
     inputCompany = '//input[@name="company"]';
     saveButton = '(//input[@name="button"])[1]';
     labelLastnameData = "//td[text()='Last Name:']/following::td[1]";

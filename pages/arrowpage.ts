@@ -25,5 +25,26 @@ export class ArrowPage
             await this.page.locator(this.newSalesOrderLink).click();
         }
     }
+    async verifyarrowlist(){
+     //verify the list of items in the arrow menu
+await expect(
+    this.page.locator('tr td').getByText('New Vendor', { exact: true })
+).toBeVisible();
+
+await expect(
+    this.page.locator('tr td').getByText('New PriceBook', { exact: true })
+).toBeVisible();
+
+await expect(
+    this.page.locator('tr td').getByText('New Sales Order', { exact: true })
+).toBeVisible();
+await expect(
+    this.page.locator('tr td').getByText('New Invoice', { exact: true })
+).toBeVisible();
+await expect(
+    this.page.locator('tr td').getByText('New Quote', { exact: true })
+).toBeVisible();
+
+}
 
 }
