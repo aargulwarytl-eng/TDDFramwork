@@ -35,8 +35,12 @@ export class LeadPage
         await expect(await this.page.locator(this.leadTitle)).toHaveText(lastname);
     }
     async editleadwithlastnamefields(editlastname:string){
+        await this.page.locator(this.inputLastname).fill(editlastname);
+        await this.page.locator(this.saveButton).click();
         await expect(await this.page.locator(this.editbutton)).toBeVisible();
         await this.page.locator(this.editbutton).click();
+        await this.page.locator(this.inputLastname).fill(editlastname);
+        await this.page.locator(this.saveButton).click();
         await this.page.locator(this.inputLastname).fill(editlastname);
         await this.page.locator(this.saveButton).click();
     }
