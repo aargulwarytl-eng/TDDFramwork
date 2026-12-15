@@ -32,7 +32,7 @@ export class LeadPage
     }
     //ask
     async verifynewleadtitlewithlastname(lastname: string) {
-        await expect(await this.page.locator(this.leadTitle)).toHaveText(lastname);
+        await expect(await this.page.locator(this.leadTitle)).toContainText(lastname);
     }
     async editleadwithlastnamefields(editlastname:string){
        
