@@ -8,5 +8,5 @@ test ("TC11_search_contact", async ({ pom, page }) => {
     await pom.getLoginPage().navigateToLoginPage();
     await pom.getLoginPage().login(getExcelData('Userid'), getExcelData('Password'));
     await pom.getHomePage().navigatetocontactpage();
-    await pom.getContactPage().contacsearch(getExcelData('ContacLastName'));  
+    await pom.getContactPage().contactsearch(getExcelData('ContacLastName'));  
 })
