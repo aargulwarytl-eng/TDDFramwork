@@ -9,6 +9,7 @@ export class HomePage
     calculator='//input[@name="answer"]';
    // calculatorequal='//input[@name="equal"]';
     clock="//select[@id='city']";
+   // contactpage="//a[text()='Contacts']";
 
 
     page: any;
@@ -43,7 +44,14 @@ export class HomePage
         //await this.page.locator(this.clock).selectOption("Brazil - East")
         await this.page.locator(this.clock).selectOption(satateclock);
     }
-
-   
+    async navigatetocontactpage() {
+       // await this.page.locator(this.linkNewContact).click();
+       await this.page.getByRole('link', { name: 'Contacts' }).click();
+    }
+    async navigateToContactPage() {
+        const linkContact = await this.page.getByRole('link', { name: 'Contacts' });
+        await linkContact.tobeVisible();
+        await linkContact.click();
+    }
 
 }

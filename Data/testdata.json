@@ -11,5 +11,12 @@
      "TC03_invalid_login": {
         "username": "admin123",
         "password": "admin1234"
+    },
+    "TC11_search_contact": {
+        "username": "admin123",
+        "password": "admin1234",
+        "contact_lastname": "Smith"
+
     }
+
 }
