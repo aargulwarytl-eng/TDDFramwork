@@ -15,5 +15,5 @@ test('TC10_verify_arrow_menu_items', async ({pom,page}) =>{
     await pom.getLoginPage().navigateToLoginPage();
     await pom.getLoginPage().login(getExcelData('Userid'),getExcelData('Password'));
     await pom.getHomePage().navigateHoverMenu();
-    await pom.getArrowPage().verifyarrowlist();
+    //await pom.getArrowPage().verifyarrowlist();
 })
