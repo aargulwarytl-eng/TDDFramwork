@@ -11,6 +11,10 @@
      "TC03_invalid_login": {
         "username": "admin123",
         "password": "admin1234"
+    },
+    "TC01_verify_potentialpage": {
+        "username": "admin",
+        "password": "admin"
     }
 
 }

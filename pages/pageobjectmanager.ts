@@ -4,7 +4,7 @@ import { LeadPage } from '../pages/leadpage';
 import { HomePage } from '../pages/homepage';
 import { OderPage } from '../pages/oderpage';
 import { ArrowPage } from '../pages/arrowpage';
-import { AccountPage } from '../pages/accountspage';
+import { PotentailPage } from '../pages/potentialpage';
 export class POMManager {
 
     private page: Page;
@@ -14,7 +14,7 @@ export class POMManager {
     private leadPage: LeadPage | null = null;
     private arrowPage: ArrowPage | null = null;
     private oderPage: OderPage | null = null;
-    private accountsPage: AccountPage| null = null;
+    private potentialpage: PotentailPage | null = null;
     
     constructor(page: Page) {
         this.page = page;
@@ -57,6 +57,13 @@ export class POMManager {
             this.oderPage = new OderPage(this.page);
         }   
         return this.oderPage;
+
+    }  
+        getPotentailPage(): PotentailPage {
+        if (this.potentialpage === null) {
+            this.potentialpage = new PotentailPage(this.page);
+        }
+        return this.potentialpage;
 
     }     
 
