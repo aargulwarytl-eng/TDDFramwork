@@ -58,15 +58,7 @@ export class POMManager {
         }   
         return this.oderPage;
 
-    }   
-    
-      getAccountPage(): AccountPage {
-        if(this.accountsPage === null) {
-            this.accountsPage = new AccountPage(this.page);
-        }   
-        return this.accountsPage;
-
-    }   
+    }     
 
     
 }
