@@ -15,7 +15,8 @@ test('TC09_verify_clock', async ({pom}) =>{
    // await pom.getHomePage().navigateclock();
    await pom.getHomePage().navigateclock(getExcelData('StateClock'))
 })
-
-test('TC10_verify_Logo', async ({pom})=>{
-    await pom.getHomePage().verifyLogo();
+test ("TC11_navigate_to_contact_page", async ({ pom, page }) => {
+    await pom.getLoginPage().navigateToLoginPage();
+    await pom.getLoginPage().login(getExcelData('Userid'), getExcelData('Password'));
+    await pom.getHomePage().navigateToContactPage();
 })

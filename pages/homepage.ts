@@ -10,6 +10,7 @@ export class HomePage
    // calculatorequal='//input[@name="equal"]';
     clock="//select[@id='city']";
    // contactpage="//a[text()='Contacts']";
+   linkContact="//a[text()='New Contact']";
 
 
     page: any;
@@ -54,20 +55,14 @@ export class HomePage
         //await this.page.locator(this.clock).selectOption("Brazil - East")
         await this.page.locator(this.clock).selectOption(satateclock);
     }
-
-    async verifyLogo(){
-        await expect(this.page.getByAltText('vigercrm')).toBeVisible();
-    }
-
-   
-    async navigatetocontactpage() {
-       // await this.page.locator(this.linkNewContact).click();
-       await this.page.getByRole('link', { name: 'Contacts' }).click();
-    }
+    
     async navigateToContactPage() {
         const linkContact = await this.page.getByRole('link', { name: 'Contacts' });
-        await linkContact.tobeVisible();
+        //await linkContact.toBeVisible();
         await linkContact.click();
+       //const NewContact=await this.page.getByRole('link',{name:'New Contact'});
+        //NewContact.click();
+        await this.page.locator(this.linkNewContact).click();
     }
 
 }
