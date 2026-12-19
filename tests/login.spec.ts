@@ -31,6 +31,7 @@ test('TC03_validate_title_and_logo', async ({pom,page}) =>{
 await pom.getLoginPage().navigateToLoginPage(); 
 await pom.getLoginPage().verifyLogo();
 await pom.getLoginPage().verifyTitle();
+console.log("");  
 });
 
 
