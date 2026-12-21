@@ -12,6 +12,7 @@ await pom.getHomePage().navigateToNewLeadPage();
 await pom.getLeadPage().createleadwithmandatoryfields(getExcelData('LastName'),getExcelData('Company'));
 await pom.getLeadPage().verifylastnameData(getExcelData('LastName'));
 await pom.getLeadPage().verifycompanyData(getExcelData('Company'));
+
 });
 //ask
 test('TC06_verify_lead_title', async ({pom,page}) =>{
