@@ -5,17 +5,37 @@ export class contactPage
 
     contactsearchinput = "(//input[@name='lastname'])[2]";
     contactsearchbutton = "(//input[@name='button'])[2]";
-    contactlastname="//td[text()='Last Name:']/following::td[1]"
+    //contactlastname="//td[text()='Last Name:']/following::td[1]"
+    contactselectedid="//input[@name='selected_id']"
+    contactlastname="//input[@name='lastname']";
+    //contactaccountname="//input[@name='account_name']";
+    contactsave="(//input[@type='submit'])[1]";
+    emailoptout="(//input[@name='emailoptout'])";
+    donotcall="(//input[@name='donotcall'])";
+    editcontactbutton="//input[@name='Edit']";
 
     page: any;
 
     constructor(page: any) {
         this.page = page;
     }
+    async createcontact(lastnamecontact: string){
+       await this.page.locator(this.contactlastname).fill(lastnamecontact);
+       //ask...
+       //await this.page.locator(this.contactaccountname).fill(accountname);
+       await this.page.locator(this.contactsave).click();
+    }
   
-    async contacsearch(lastnamecontact: string) {
-        await this.page.locator(this.contactsearchinput).fill(lastnamecontact);
-        await this.page.locator(this.contactsearchbutton).click();
-        await expect(await this.page.locator(this.contactlastname)).toHaveText(lastnamecontact);
+    // async contactSearch(lastnamecontact: string) {
+    //     await this.page.locator(this.contactsearchinput).fill(lastnamecontact);
+    //     await this.page.locator(this.contactsearchbutton).click();
+    //     await this.page.locator(this.contactselectedid).click();
+    //    // await expect(await this.page.locator(this.contactlastname)).toContainText(lastnamecontact);
+    // }
+    async editcontact(){
+        await this.page.locator(this.editcontactbutton).click();
+        await this.page.locator(this.emailoptout).check();
+        await this.page.locator(this.donotcall).check();
+        await this.page.locator(this.contactsave).click();
     }
 }

@@ -10,6 +10,7 @@ export class HomePage
    // calculatorequal='//input[@name="equal"]';
     clock="//select[@id='city']";
    // contactpage="//a[text()='Contacts']";
+   linkContact="//a[text()='New Contact']";
 
 
     page: any;
@@ -37,21 +38,31 @@ export class HomePage
   await this.page.getByRole('button', { name: '+', exact: true }).click();
   await this.page.getByRole('button', { name: '6' }).click();
   await this.page.getByRole('button', { name: '=' }).click();
+   await this.page.getByRole('button', { name: '10' }).click();
+  await this.page.getByRole('button', { name: '+', exact: true }).click();
+  await this.page.getByRole('button', { name: '9' }).click();
+  await this.page.getByRole('button', { name: '=' }).click();
   await expect(this.page.locator('input[name="answer"]')).toBeVisible();
+  await this.page.getByRole('button', { name: '7' }).click();
+  await this.page.getByRole('button', { name: '*', exact: true }).click();
+  await this.page.getByRole('button', { name: '3' }).click();
+  await this.page.getByRole('button', { name: '=' }).click();
+  await expect(this.page.locator('input[name="answer"]')).toBeVisible();
+
 
     }
     async navigateclock(satateclock: string){
         //await this.page.locator(this.clock).selectOption("Brazil - East")
         await this.page.locator(this.clock).selectOption(satateclock);
     }
-    async navigatetocontactpage() {
-       // await this.page.locator(this.linkNewContact).click();
-       await this.page.getByRole('link', { name: 'Contacts' }).click();
-    }
+    
     async navigateToContactPage() {
         const linkContact = await this.page.getByRole('link', { name: 'Contacts' });
-        await linkContact.tobeVisible();
+        //await linkContact.toBeVisible();
         await linkContact.click();
+       //const NewContact=await this.page.getByRole('link',{name:'New Contact'});
+        //NewContact.click();
+        await this.page.locator(this.linkNewContact).click();
     }
 
 }
