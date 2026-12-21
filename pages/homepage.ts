@@ -39,6 +39,10 @@ export class HomePage
   await this.page.getByRole('button', { name: '+', exact: true }).click();
   await this.page.getByRole('button', { name: '6' }).click();
   await this.page.getByRole('button', { name: '=' }).click();
+   await this.page.getByRole('button', { name: '10' }).click();
+  await this.page.getByRole('button', { name: '+', exact: true }).click();
+  await this.page.getByRole('button', { name: '9' }).click();
+  await this.page.getByRole('button', { name: '=' }).click();
   await expect(this.page.locator('input[name="answer"]')).toBeVisible();
   await this.page.getByRole('button', { name: '7' }).click();
   await this.page.getByRole('button', { name: '*', exact: true }).click();
