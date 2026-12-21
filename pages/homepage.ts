@@ -11,6 +11,7 @@ export class HomePage
     clock="//select[@id='city']";
    // contactpage="//a[text()='Contacts']";
    linkContact="//a[text()='New Contact']";
+   linkreports="//a[text()='Reports']";
 
 
     page: any;
@@ -31,7 +32,7 @@ export class HomePage
     
     } 
     //ask
-    async navigatecalculator(){
+    async navigateCalculator(){
         await this.page.locator(this.calculator).click();
         await this. page.getByRole('button', { name: '4' }).click();
   await this.page.getByRole('button', { name: '5' }).click();
@@ -51,7 +52,7 @@ export class HomePage
 
 
     }
-    async navigateclock(satateclock: string){
+    async navigateClock(satateclock: string){
         //await this.page.locator(this.clock).selectOption("Brazil - East")
         await this.page.locator(this.clock).selectOption(satateclock);
     }
@@ -63,6 +64,9 @@ export class HomePage
        //const NewContact=await this.page.getByRole('link',{name:'New Contact'});
         //NewContact.click();
         await this.page.locator(this.linkNewContact).click();
+    }
+    async navigateToReportsPage() {
+        await this.page.locator(this.linkreports).click();
     }
 
 }
