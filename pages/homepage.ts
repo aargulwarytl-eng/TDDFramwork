@@ -10,6 +10,7 @@ export class HomePage
    // calculatorequal='//input[@name="equal"]';
     clock="//select[@id='city']";
    // contactpage="//a[text()='Contacts']";
+      linkAccounts = "//a[text()='Accounts']";
 
 
     page: any;
@@ -69,5 +70,8 @@ export class HomePage
         await linkContact.tobeVisible();
         await linkContact.click();
     }
-
+ async navigateToAccountsPage() {
+        await this.page.locator(this.linkAccounts).click();
+        await this.page.getByAltText('Account Information').tobevisible();
+    }
 }
