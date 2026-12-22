@@ -14,23 +14,19 @@ export class DashboardPage
     }
    
     async verifyFourCharts() {
-       // const chart=this.page.locator(".body").nth(1).click();
-    //     await expect(chart).toHaveCount(4);
-    //     // Verify all charts are visible
-    // for (let i = 0; i < 4; i++) {
-    //     await expect(chart.nth(i)).toBeVisible();
-    // }
 
 
-     //verify the list of items in the arrow menu
+     //Verify four chart panels render
 await expect(
     this.page.locator('tr td').getByText('Pipeline By Sales Stage', { exact: true })
 ).toBeVisible();
+await this.page.locator("(//a[text()='Refresh'])[1]").click();
+
 
 await expect(
     this.page.locator('tr td').getByText('Pipeline By Month By Outcome', { exact: true })
 ).toBeVisible();
-
+//await this.page.locator("(//a[text()='Refresh'])[1]").click();
 await expect(
     this.page.locator('tr td').getByText('All Opportunities By Lead Source By Outcome', { exact: true })
 ).toBeVisible();
