@@ -12,6 +12,7 @@ export class HomePage
      linkemail="//*[@id='tabcontent']/table/tbody/tr/td[30]/a";
      //linkenewemil="//*[contains(text(),'New Email')]";
    // contactpage="//a[text()='Contacts']";
+      linkAccounts = "//a[text()='Accounts']";
    linkContact="//a[text()='New Contact']";
    linkreports="//a[text()='Reports']";
 
@@ -78,5 +79,8 @@ async navigateEmail(){
     async navigateToReportsPage() {
         await this.page.locator(this.linkreports).click();
     }
-
+ async navigateToAccountsPage() {
+        await this.page.locator(this.linkAccounts).click();
+        await expect(this.page.getByText(' Accounts: Home')).toBeVisible();
+    }
 }
