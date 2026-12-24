@@ -5,7 +5,10 @@ import { HomePage } from '../pages/homepage';
 import { OderPage } from '../pages/oderpage';
 import { ArrowPage } from '../pages/arrowpage';
 import { contactPage } from './contactpage';
-import { accountsPage } from './accountspage';
+import { ReportPage } from './reportpage';
+import { DashboardPage } from './dashboard';
+import {accountsPage} from './accountspage';
+
 export class POMManager {
 
     private page: Page;
@@ -17,6 +20,8 @@ export class POMManager {
     private oderPage: OderPage | null = null;
     private contactPage: contactPage | null = null;
     private accountsPage: accountsPage | null = null;
+    private reportPage: ReportPage | null = null;
+    private dashboardPage: DashboardPage | null = null;
     constructor(page: Page) {
         this.page = page;
     }
@@ -72,5 +77,20 @@ export class POMManager {
         }   
         return this.accountsPage;
     }   
+    getReportPage(): ReportPage {
+        if(this.reportPage === null) {
+            this.reportPage = new ReportPage(this.page);
+        }   
+        return this.reportPage;
+
+    }  
+    
+    getDashboardPage(): DashboardPage {
+        if(this.dashboardPage === null) {
+            this.dashboardPage = new DashboardPage(this.page);
+        }   
+        return this.dashboardPage;
+
+    }  
 
 }

@@ -11,6 +11,8 @@ export class HomePage
     clock="//select[@id='city']";
    // contactpage="//a[text()='Contacts']";
       linkAccounts = "//a[text()='Accounts']";
+   linkContact="//a[text()='New Contact']";
+   linkreports="//a[text()='Reports']";
 
 
     page: any;
@@ -31,7 +33,7 @@ export class HomePage
     
     } 
     //ask
-    async navigatecalculator(){
+    async navigateCalculator(){
         await this.page.locator(this.calculator).click();
         await this. page.getByRole('button', { name: '4' }).click();
   await this.page.getByRole('button', { name: '5' }).click();
@@ -51,24 +53,21 @@ export class HomePage
 
 
     }
-    async navigateclock(satateclock: string){
+    async navigateClock(satateclock: string){
         //await this.page.locator(this.clock).selectOption("Brazil - East")
         await this.page.locator(this.clock).selectOption(satateclock);
     }
-
-    async verifyLogo(){
-        await expect(this.page.getByAltText('vigercrm')).toBeVisible();
-    }
-
-   
-    async navigatetocontactpage() {
-       // await this.page.locator(this.linkNewContact).click();
-       await this.page.getByRole('link', { name: 'Contacts' }).click();
-    }
+    
     async navigateToContactPage() {
         const linkContact = await this.page.getByRole('link', { name: 'Contacts' });
-        await linkContact.tobeVisible();
+        //await linkContact.toBeVisible();
         await linkContact.click();
+       //const NewContact=await this.page.getByRole('link',{name:'New Contact'});
+        //NewContact.click();
+        await this.page.locator(this.linkNewContact).click();
+    }
+    async navigateToReportsPage() {
+        await this.page.locator(this.linkreports).click();
     }
  async navigateToAccountsPage() {
         await this.page.locator(this.linkAccounts).click();
