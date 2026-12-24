@@ -4,6 +4,8 @@ import { LeadPage } from '../pages/leadpage';
 import { HomePage } from '../pages/homepage';
 import { OderPage } from '../pages/oderpage';
 import { ArrowPage } from '../pages/arrowpage';
+import {Email}   from  '../pages/emailpage';
+
 export class POMManager {
 
     private page: Page;
@@ -13,7 +15,7 @@ export class POMManager {
     private leadPage: LeadPage | null = null;
     private arrowPage: ArrowPage | null = null;
     private oderPage: OderPage | null = null;
-    
+    private emilpage: Email|null=null;
     constructor(page: Page) {
         this.page = page;
     }
@@ -57,5 +59,13 @@ export class POMManager {
         return this.oderPage;
 
     }   
+    getemailpage(): Email {
+        if(this.emilpage === null) {
+            this.emilpage = new Email(this.page);
+        }   
+        return this.emilpage;
+
+    }   
+
 
 }
