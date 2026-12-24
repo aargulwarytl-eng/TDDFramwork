@@ -72,6 +72,6 @@ export class HomePage
     }
  async navigateToAccountsPage() {
         await this.page.locator(this.linkAccounts).click();
-        await this.page.getByAltText('Account Information').tobevisible();
+        await expect(this.page.getByText(' Accounts: Home')).toBeVisible();
     }
 }
