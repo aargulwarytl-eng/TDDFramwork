@@ -10,7 +10,7 @@ export class LeadPage
     labelCompanyData = "//td[text()='Company:']/following::td[1]";
     editbutton="input[name='Edit']";
     leadTitle="//td[starts-with(text(),'Lead:')]"
-
+    //Emails="(//*[contains(text(),'Emails')])[1]"
     page: any;
 
     constructor(page: any) {
@@ -46,4 +46,5 @@ export class LeadPage
         await expect(await this.page.locator(this.labelLastnameData)).toHaveText(editlastname);
     }
 
+  
 }

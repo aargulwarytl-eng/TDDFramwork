@@ -9,6 +9,8 @@ export class HomePage
     calculator='//input[@name="answer"]';
    // calculatorequal='//input[@name="equal"]';
     clock="//select[@id='city']";
+     linkemail="//*[@id='tabcontent']/table/tbody/tr/td[30]/a";
+     //linkenewemil="//*[contains(text(),'New Email')]";
    // contactpage="//a[text()='Contacts']";
       linkAccounts = "//a[text()='Accounts']";
    linkContact="//a[text()='New Contact']";
@@ -57,6 +59,14 @@ export class HomePage
         //await this.page.locator(this.clock).selectOption("Brazil - East")
         await this.page.locator(this.clock).selectOption(satateclock);
     }
+async navigateEmail(){
+        //await this.page.locator(this.clock).selectOption("Brazil - East")
+        await this.page.locator(this.linkemail).click()
+        //await this.page .locator(this.linkenewemil).click()
+    }
+
+   
+   
     
     async navigateToContactPage() {
         const linkContact = await this.page.getByRole('link', { name: 'Contacts' });
