@@ -20,6 +20,6 @@ test('TC01_valid_login', async ({pom,page}) =>{
     //TC21
     await pom.getPotentailPage().blankPotentialName();
     await pom.getPotentailPage().blankAccountName();
-    //await pom.getPotentailPage().blankExpectedDate();
+    await pom.getPotentailPage().blankExpectedDate();
 
 })

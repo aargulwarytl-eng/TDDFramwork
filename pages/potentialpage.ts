@@ -13,6 +13,7 @@ export class PotentailPage
      probability = '//input[@name="probability"]'
      amount = '//input[@name="amount"]';
      calendaricon = '//img[@id="jscal_trigger_closingdate"]';
+     date = '//input[@id="jscal_field_closingdate"]';
      salestage ='//select[@name="sales_stage"]';
      save ='(//input[@title="Save [Alt+S]"])[2]';
     // namehead ='(// td[contains(text(),"Manasi")])[1]';
@@ -126,9 +127,7 @@ async verifyAlert(expectedMessage: string) {
 async blankPotentialName() {
     // Navigate to Potentials module first
     await this.NavigatePotentialpage();
-
     await this.page.locator(this.save).click();
-
     await this.verifyAlert("Potential Name cannot be empty");
 
 }
@@ -147,6 +146,7 @@ async blankExpectedDate() {
     await this.NavigatePotentialpage();
     await this.page.locator(this.potentialname).fill(" Initech ERP Deal");
     await this.selectAccount("vtiger");
+    await this.page.locator(this.date).fill("");
     await this.page.locator(this.save).click();
     await this.verifyAlert("Expected Close Date cannot be empty");
 
